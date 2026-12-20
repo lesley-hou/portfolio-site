@@ -1,0 +1,281 @@
+.spread {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  perspective: 1800px;
+  background: var(--paper);
+}
+
+.blot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .005' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .25 0 0 0 .2 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E")
+    0 0 / 1400px;
+}
+
+.spread::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 44%,
+      rgba(60, 45, 25, 0.06) 48.6%,
+      rgba(40, 30, 15, 0.16) 49.85%,
+      rgba(255, 255, 255, 0.55) 50.05%,
+      rgba(40, 30, 15, 0.08) 50.5%,
+      transparent 55%
+    ),
+    radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(70, 55, 30, 0.14) 100%);
+}
+
+.toner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .05 0 0 0 0 .05 0 0 0 14 -9.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E")
+      0 0 / 420px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .02' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 2.2 -1.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")
+      0 0 / 100% 100%;
+  mask-image: radial-gradient(72% 68% at 50% 50%, transparent 55%, #000 100%);
+}
+
+.reg {
+  position: absolute;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0.7;
+  color: var(--ink);
+}
+
+.reg.tl {
+  left: 6px;
+  top: 6px;
+}
+
+.reg.tr {
+  right: 6px;
+  top: 6px;
+}
+
+.reg.bl {
+  left: 6px;
+  bottom: 6px;
+  color: var(--paper);
+}
+
+.reg.br {
+  right: 6px;
+  bottom: 6px;
+}
+
+.wm {
+  position: absolute;
+  z-index: 3;
+  left: -2%;
+  top: 8%;
+  opacity: 0.04;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 700 27vw/0.8 var(--type);
+  letter-spacing: -0.07em;
+}
+
+.margin-l {
+  position: absolute;
+  left: 7px;
+  top: 34px;
+  bottom: 34px;
+  z-index: 3;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 400 8.5px/1 var(--mono);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.streaks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.faxhead {
+  position: absolute;
+  z-index: 21;
+  top: 7px;
+  left: 50%;
+  translate: -50% 0;
+  font: 400 9px/1 var(--mono);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.vcol {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 44%;
+  width: 26px;
+  background: var(--ink);
+  color: var(--paper);
+  writing-mode: vertical-rl;
+  font: 400 9px/26px var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.block {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: 0;
+  width: 44%;
+  height: var(--block-h);
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.sun {
+  position: absolute;
+  z-index: 0;
+  left: 6%;
+  top: -24%;
+  width: 76vh;
+  height: 76vh;
+  background: var(--pink);
+  clip-path: circle(50%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--paper) 30%, transparent 34%) 0 0 / 10px 10px;
+  mask-image: linear-gradient(170deg, transparent 50%, #000 92%);
+}
+
+.meta {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 20;
+  font: 400 10px/1.45 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.meta span {
+  display: block;
+}
+
+.tagline {
+  position: absolute;
+  z-index: 11;
+  left: 28px;
+  bottom: calc(var(--block-h) + 12px);
+  font: 400 10px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.tagline::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.barcode {
+  position: absolute;
+  z-index: 22;
+  right: 104px;
+  bottom: 44px;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px 6px;
+  background: var(--white);
+  rotate: -2deg;
+  box-shadow: 0 8px 18px -10px rgba(40, 26, 12, 0.5);
+}
+
+.barcode svg {
+  display: block;
+  width: 120px;
+  height: 34px;
+  fill: var(--ink);
+}
+
+.barcode span {
+  font: 400 8px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  /* phones turn from the left edge, so bind there */
+  .spread::before {
+    background:
+      linear-gradient(90deg, rgba(40, 30, 15, 0.22), rgba(60, 45, 25, 0.07) 10px, transparent 26px),
+      linear-gradient(rgba(20, 20, 20, 0.3) 50%, transparent 50%) 7px 44px / 1px 12px repeat-y,
+      radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(70, 55, 30, 0.14) 100%);
+  }
+
+  .meta {
+    top: 30px;
+    left: 18px;
+    font-size: 8.5px;
+  }
+
+  .margin-l,
+  .wm,
+  .vcol,
+  .faxhead,
+  .barcode {
+    display: none;
+  }
+
+  .block {
+    width: 100%;
+  }
+
+  .sun {
+    width: 300px;
+    height: 300px;
+    left: -18%;
+    top: -4%;
+  }
+
+  .tagline {
+    left: 18px;
+    font-size: 8.5px;
+  }
+}

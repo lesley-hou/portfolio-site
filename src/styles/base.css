@@ -1,0 +1,203 @@
+:root {
+  --paper: #f1efe9;
+  --white: #f7f6f2;
+  --ink: #141414;
+  --pink: #ff9cc0;
+  --blue: #2340a8;
+  --red: #d0281e;
+  --hl: var(--pink);
+  --block-h: 32%;
+  --type: "Courier Prime", "Courier New", monospace;
+  --mono: "Space Mono", ui-monospace, monospace;
+  --serif: "Fraunces", Georgia, serif;
+  --speck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 13.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.ink {
+  mask-image: var(--speck);
+  mask-size: 180px;
+}
+
+.at {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  rotate: var(--r, 0deg);
+}
+
+.tiny {
+  font: 400 9px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.hl {
+  background: linear-gradient(176deg, transparent 18%, var(--hl) 18%, var(--hl) 86%, transparent 86%);
+  padding: 0 0.12em;
+  margin: 0 -0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.kicker {
+  display: block;
+  font: 400 9.5px/1.2 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+svg.mark {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+svg.mark path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.sheet.current svg.mark path {
+  animation: draw 0.9s 0.9s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 78px;
+  height: 22px;
+  background: rgba(235, 225, 190, 0.65);
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 7px);
+  clip-path: polygon(
+    0 8%,
+    6% 0,
+    12% 10%,
+    18% 0,
+    24% 6%,
+    76% 4%,
+    82% 0,
+    88% 10%,
+    94% 0,
+    100% 8%,
+    100% 92%,
+    94% 100%,
+    88% 90%,
+    82% 100%,
+    76% 94%,
+    24% 96%,
+    18% 100%,
+    12% 90%,
+    6% 100%,
+    0 92%
+  );
+}
+
+.dots {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--ink) 42%, transparent 46%) 0 0 / 6px 6px;
+  mask-image: linear-gradient(135deg, #000 10%, transparent 85%);
+  opacity: 0.85;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(30, 20, 8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-drag] {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.is-dragging {
+  cursor: grabbing !important;
+  scale: 1.03;
+  filter: drop-shadow(7px 9px 0 rgba(17, 17, 17, 0.22)) !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg.mark path,
+  .sheet.current svg.mark path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --block-h: 22%;
+  }
+
+  .at {
+    left: var(--mx, var(--x));
+    top: var(--my, var(--y));
+  }
+}
+
+@media (hover: none) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

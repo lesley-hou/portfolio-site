@@ -1,0 +1,146 @@
+.seal {
+  z-index: 26;
+  width: 133px;
+  height: 144px;
+  pointer-events: none;
+}
+
+.seal > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.seal-hint {
+  position: absolute;
+  left: 22px;
+  top: 150px;
+  rotate: 4deg;
+  font: italic 400 13px/1 var(--mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: opacity 0.4s;
+}
+
+.seal-hint svg.mark {
+  left: -30px;
+  top: -38px;
+  width: 64px;
+  height: 40px;
+}
+
+.seal-hint svg.mark path {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.seal-hint.used {
+  opacity: 0;
+}
+
+.seal-body {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  transform-box: view-box;
+  transform-origin: 0 120px;
+  transition: translate 0.25s;
+}
+
+.seal:hover .seal-body {
+  translate: 0 -4px;
+}
+
+.seal-shadow {
+  fill: var(--ink);
+  opacity: 0.16;
+  transform-box: fill-box;
+  transform-origin: 20% 50%;
+}
+
+.thump .seal-body {
+  animation: lift 0.52s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.thump .seal-shadow {
+  animation: lift-shadow 0.52s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes lift {
+  45% {
+    translate: 0 -26px;
+  }
+
+  60% {
+    translate: 0 1px;
+    scale: 1 0.95;
+  }
+
+  76% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes lift-shadow {
+  45% {
+    scale: 0.82;
+    opacity: 0.08;
+  }
+
+  60% {
+    scale: 1;
+    opacity: 0.18;
+  }
+}
+
+.imprint {
+  position: absolute;
+  z-index: 9;
+  width: 118px;
+  height: 118px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: url(#worn);
+  opacity: 0.9;
+  animation:
+    press 0.22s steps(3) both,
+    ink-fade 0.9s 3s ease-in forwards;
+}
+
+.imprint.fading {
+  animation: ink-fade 0.5s ease-in forwards;
+}
+
+@keyframes press {
+  from {
+    scale: 1.25;
+    opacity: 0;
+  }
+}
+
+@keyframes ink-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-body,
+  .seal-shadow {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .seal {
+    scale: 0.5;
+    transform-origin: 0 0;
+  }
+}
+
+@media (hover: none) {
+  .seal:hover .seal-body {
+    translate: none;
+  }
+}

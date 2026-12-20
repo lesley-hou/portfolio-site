@@ -1,28 +1,8 @@
-export interface Social {
-  name: string;
-  alt: string;
-  href: string;
-}
+export const email = "lesleyhou28@gmail.com";
+export const resume = "/resume.pdf";
 
-export const socials: Social[] = [
-  {
-    name: "Github",
-    alt: "GitHub",
-    href: "https://github.com/lesley-hou",
-  },
-  {
-    name: "Linkedin",
-    alt: "Linkedin",
-    href: "https://www.linkedin.com/in/lesleyhou/",
-  },
-  {
-    name: "Email",
-    alt: "Email",
-    href: "mailto:lesleyhou28@gmail.com",
-  },
-  {
-    name: "Spotify",
-    alt: "Spotify",
-    href: "https://open.spotify.com/user/lesleyhouu?si=8c8c90842862404b",
-  },
+export const links = [
+  { label: "github", href: "https://github.com/lesley-hou" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/lesleyhou/" },
+  { label: "resume", href: resume },
 ];

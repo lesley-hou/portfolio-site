@@ -1,0 +1,255 @@
+.record .sun {
+  left: 66%;
+  top: -32%;
+}
+
+.runhead {
+  position: absolute;
+  z-index: 20;
+  top: 24px;
+  left: 56px;
+  right: 56px;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.copy {
+  position: absolute;
+  z-index: 20;
+  left: 56px;
+  top: 58px;
+  width: calc(50% - 100px);
+}
+
+.copy h2 {
+  margin: 10px 0 6px -4px;
+  font: 600 clamp(3.4rem, min(6.4vw, 10vh), 7rem)/0.85 var(--serif);
+  letter-spacing: -0.05em;
+}
+
+.copy .dek {
+  margin: 0 0 clamp(12px, 3vh, 28px);
+  max-width: 30em;
+  font: italic 700 15px/1.35 var(--type);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  font: 400 clamp(11.5px, 1.5vh, 13px)/1.5 var(--type);
+}
+
+.cols h3 {
+  margin: 0 0 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ink);
+  font: 700 9.5px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cols p {
+  margin: 0 0 14px;
+}
+
+.drop::first-letter {
+  float: left;
+  margin: 0.08em 0.08em 0 0;
+  font: 600 3.3em/0.78 var(--serif);
+  color: var(--blue);
+}
+
+.edu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edu li {
+  margin-bottom: 6px;
+}
+
+.edu b {
+  display: block;
+}
+
+.cols .honors {
+  margin: 2px 0 0;
+  font: italic 400 9.5px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.job {
+  margin-bottom: 16px;
+}
+
+.job .when {
+  display: block;
+  margin-top: 2px;
+  font: italic 400 9.5px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.job a {
+  font: 700 clamp(18px, 2.4vh, 22px)/1.15 var(--type);
+  text-decoration: none;
+}
+
+.job a:hover {
+  background: var(--hl);
+}
+
+.job p {
+  margin: 4px 0 0;
+}
+
+.copy .pdf {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 6px 8px;
+  background: var(--pink);
+  color: var(--ink);
+  font: 400 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.copy .pdf:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.works {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  width: 50%;
+  height: 56%;
+}
+
+.works > .kicker {
+  position: absolute;
+  left: 6%;
+  top: 2%;
+  z-index: 21;
+}
+
+.toolbox {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 56px 56px 40px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.toolbox .kicker {
+  color: var(--pink);
+}
+
+.toolbox dl {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 40em;
+}
+
+.toolbox dl div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.toolbox dt {
+  font: 400 9px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--pink);
+}
+
+.toolbox dd {
+  margin: 0;
+  font: 400 12.5px/1.5 var(--type);
+}
+
+@media (max-width: 700px) {
+  .record.spread::before {
+    position: fixed;
+  }
+
+  .turner .record.spread::before {
+    position: absolute;
+  }
+
+  /* perspective would trap the fixed clipping */
+  .record.spread {
+    overflow-x: hidden;
+    overflow-y: auto;
+    perspective: none;
+  }
+
+  .record .sun {
+    left: 46%;
+    top: -90px;
+  }
+
+  .runhead {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin: 30px 30px 0 18px;
+  }
+
+  .copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    padding: 14px 30px 0 18px;
+  }
+
+  .copy h2 {
+    font-size: 16vw;
+  }
+
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 12.5px;
+  }
+
+  .works {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: 250px;
+    margin: 54px 30px 0 18px;
+  }
+
+  .works > .kicker {
+    left: 0;
+    top: auto;
+    bottom: 100%;
+    margin-bottom: 14px;
+  }
+
+  .toolbox {
+    position: relative;
+    left: auto;
+    height: auto;
+    margin-top: 16px;
+    padding: 24px 30px 80px 18px;
+  }
+}

@@ -1,0 +1,37 @@
+/* --seam overlaps the strips so the joins never open */
+.strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--spine);
+  width: calc(var(--w) + var(--seam));
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  backface-visibility: hidden;
+}
+
+.side.back {
+  transform: rotateY(180deg);
+}
+
+.slice {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--page);
+}
+
+.side.front > .slice {
+  left: calc(-1 * (var(--spine) + var(--k) * var(--w)));
+}
+
+.side.back > .slice {
+  left: calc(-1 * (var(--n) - 1 - var(--k)) * var(--w));
+}

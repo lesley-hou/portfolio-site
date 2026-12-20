@@ -1,0 +1,231 @@
+.mag {
+  position: fixed;
+  inset: 0;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.sheet:not(.current) {
+  visibility: hidden;
+}
+
+.turner {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  perspective: 2400px;
+  --page: 100vw;
+  --seam: 1px;
+}
+
+.turner .slice *,
+.still * {
+  animation: none !important;
+}
+
+.turner svg.mark path {
+  stroke-dashoffset: 0;
+}
+
+.turner .slice .imprint,
+.turner .slice .postmark {
+  filter: none;
+}
+
+.turner .slice .tape.real::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.still.l {
+  clip-path: inset(0 calc(100vw - var(--spine)) 0 0);
+}
+
+.still.r {
+  clip-path: inset(0 0 0 var(--spine));
+}
+
+.pageleaf {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-style: preserve-3d;
+}
+
+.pageleaf > .strip {
+  will-change: transform;
+}
+
+.pageleaf > .strip > .side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+  background: linear-gradient(90deg, rgba(30, 20, 8, 0.32), rgba(30, 20, 8, 0.06) 30%, transparent 60%)
+    calc(-1 * var(--k) * var(--w)) 0 / var(--W) 100% no-repeat;
+}
+
+.pageleaf > .strip > .side.back::before {
+  background: linear-gradient(270deg, rgba(30, 20, 8, 0.32), rgba(30, 20, 8, 0.06) 30%, transparent 60%)
+    calc(-1 * (var(--n) - 1 - var(--k)) * var(--w)) 0 / var(--W) 100% no-repeat;
+}
+
+.pageleaf > .strip > .side > .shade {
+  z-index: 301;
+}
+
+.cast {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  opacity: 0;
+}
+
+.cast.l {
+  left: 0;
+  width: var(--spine);
+  background: linear-gradient(270deg, rgba(20, 14, 6, 0.4), transparent 55%);
+}
+
+.cast.r {
+  left: var(--spine);
+  right: 0;
+  background: linear-gradient(90deg, rgba(20, 14, 6, 0.4), transparent 55%);
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.edge-r {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 90;
+  writing-mode: vertical-rl;
+  font: 400 10px/1 var(--mono);
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.edge-r a {
+  text-decoration: none;
+  padding: 3px 0;
+}
+
+.edge-r a:hover,
+.edge-r a[aria-current] {
+  background: var(--hl);
+}
+
+.corner {
+  position: fixed;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.corner.next {
+  right: 0;
+  flex-direction: row-reverse;
+}
+
+.corner.prev {
+  left: 0;
+}
+
+.corner {
+  --fold: 315deg;
+  --cast: -3px;
+}
+
+.corner.prev {
+  --fold: 45deg;
+  --cast: 3px;
+}
+
+.corner .curl {
+  width: 58px;
+  height: 58px;
+  transition:
+    width 0.25s,
+    height 0.25s;
+  background: linear-gradient(var(--fold), #0b0b0b 0 50%, #cfc7b5 50%, #f8f6f0 78%, #e2dbcd);
+  filter: drop-shadow(var(--cast) -3px 3px rgba(0, 0, 0, 0.22));
+}
+
+.corner:hover .curl,
+.corner:focus-visible .curl {
+  width: 82px;
+  height: 82px;
+}
+
+.corner:focus-visible {
+  outline: none;
+}
+
+.corner .lbl {
+  margin-bottom: 12px;
+  padding: 3px 6px;
+  background: var(--paper);
+  font: 400 9px/1 var(--mono);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .turner {
+    --spine: 0vw;
+  }
+
+  .edge-r {
+    right: 5px;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  .edge-r a {
+    padding: 6px 4px;
+  }
+
+  .corner .curl {
+    width: 46px;
+    height: 46px;
+  }
+
+  .corner .lbl {
+    margin-bottom: 8px;
+    font-size: 8px;
+  }
+
+  .corner.prev .curl {
+    display: none;
+  }
+
+  .corner.prev .lbl {
+    margin-bottom: 14px;
+    padding: 12px 12px 12px 14px;
+    border-radius: 0 4px 4px 0;
+    background: var(--pink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+}
